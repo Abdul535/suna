@@ -268,7 +268,7 @@ export function FileContentRenderer({
     blobLoading, blobError, sharedImagePath, retrySharedImage, heicImageUrl, heicConverting, displayContent,
     handleDownload, handleSave, handleDiscard, handleEditorChange, imageDataUrl,
     needsBlob, isContentReady, contentError, showLoadingState, isSandboxWaking,
-    isNotFound,
+    isNotFound, onMediaError,
   } = useFileContentState({
     filePath,
     onUnsavedChange,
@@ -565,7 +565,7 @@ export function FileContentRenderer({
           {/* Video preview */}
           {isContentReady && fileCategory === 'video' && blobUrl && (
             <Suspense fallback={<RendererFallback />}>
-              <VideoRenderer url={blobUrl} className="h-full" />
+              <VideoRenderer url={blobUrl} className="h-full" onError={onMediaError} />
             </Suspense>
           )}
 
@@ -586,7 +586,7 @@ export function FileContentRenderer({
                 </svg>
               </div>
               <p className="text-muted-foreground text-sm">{fileName}</p>
-              <audio controls src={blobUrl} className="w-full max-w-sm" />
+              <audio controls src={blobUrl} className="w-full max-w-sm" onError={onMediaError} />
             </div>
           )}
 
